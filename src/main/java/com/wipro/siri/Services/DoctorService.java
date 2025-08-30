@@ -1,8 +1,10 @@
-package com.example.user.Services;
+package com.wipro.siri.Services;
 
 import java.util.List;
 
-import com.example.user.Entities.Doctor;
+import com.wipro.siri.Entities.Doctor;
+import com.wipro.siri.dto.AppointmentDto;
+import com.wipro.siri.dto.PatientDto;
 
 public interface DoctorService {
 	Doctor addDoctor(Doctor doctor);
@@ -16,6 +18,10 @@ public interface DoctorService {
     Doctor updateDoctor(Long id, Doctor updatedDoctor);
 
     void deleteDoctor(Long id);
+
+	PatientDto getPatientDetails(Long patientId);
+
+	List<AppointmentDto> getAppointmentsForDoctor(Long doctorId);
 	
 	
 

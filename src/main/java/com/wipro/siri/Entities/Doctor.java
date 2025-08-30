@@ -1,4 +1,4 @@
-package com.example.user.Entities;
+package com.wipro.siri.Entities;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

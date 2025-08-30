@@ -1,18 +1,12 @@
-package com.example.user.Controller;
+package com.wipro.siri.Controller;
 
 import java.util.List;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import com.example.user.Entities.Doctor;
-import com.example.user.Services.DoctorService;
+import com.wipro.siri.Entities.Doctor;
+import com.wipro.siri.Services.DoctorService;
+import com.wipro.siri.dto.PatientDto;
+import com.wipro.siri.dto.AppointmentDto;
 
 @RestController
 @RequestMapping("/api/doctors")
@@ -52,5 +46,16 @@ public class DoctorController {
     @DeleteMapping("/{id}")
     public void deleteDoctor(@PathVariable Long id) {
         doctorService.deleteDoctor(id);
+    }
+
+    // Feign endpoints
+    @GetMapping("/patient/{patientId}")
+    public PatientDto getPatientDetails(@PathVariable Long patientId) {
+        return doctorService.getPatientDetails(patientId);
+    }
+
+    @GetMapping("/{doctorId}/appointments")
+    public List<AppointmentDto> getAppointmentsForDoctor(@PathVariable Long doctorId) {
+        return doctorService.getAppointmentsForDoctor(doctorId);
     }
 }

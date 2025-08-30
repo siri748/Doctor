@@ -1,10 +1,10 @@
-package com.example.user.Repositry;
+package com.wipro.siri.Repositry;
 
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.example.user.Entities.Doctor;
+import com.wipro.siri.Entities.Doctor;
 
 public interface DoctorRepository extends JpaRepository<Doctor, Long> {
 
